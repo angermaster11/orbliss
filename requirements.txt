@@ -1,0 +1,5 @@
+typer
+rich
+prompt-toolkit
+pyfiglet
+boto3
