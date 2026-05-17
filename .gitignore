@@ -145,3 +145,4 @@ cython_debug/
 
 .orbliss/
 orbliss.egg-info/
+.test/

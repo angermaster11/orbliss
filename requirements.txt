@@ -3,3 +3,11 @@ rich
 prompt-toolkit
 pyfiglet
 boto3
+openai
+python-dotenv
+langchain
+langchain_openai
+langchain-core
+langgraph
+langgraph-checkpoint-sqlite
+httpx
