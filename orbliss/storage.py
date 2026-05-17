@@ -12,6 +12,9 @@ from rich.console import Console
 from rich.prompt import Prompt
 from getpass import getpass
 
+from .sandbox import create_sandbox
+from .tools import init_tool_pool
+
 console = Console()
 
 BASE_PATH = Path(".orbliss")
@@ -53,6 +56,7 @@ def initialize_orbliss():
         default="https://api.openai.com/v1"
     )
     openai_api_key = getpass("OpenAI API Key: ").strip()
+    tavily_api_key = getpass("Tavily API Key (optional): ").strip()
 
     config = {
         "project_name": Path.cwd().name,
@@ -60,6 +64,7 @@ def initialize_orbliss():
         "default_region": "ap-south-1",
         "openai_api_url": openai_api_url,
         "openai_api_key": openai_api_key,
+        "tavily_api_key": tavily_api_key,
     }
 
     config_path = BASE_PATH / "config.json"
@@ -69,6 +74,10 @@ def initialize_orbliss():
 
     # Create default session
     create_session("default", "Default Session")
+
+    # Initialize Tool Pool & Sandbox
+    init_tool_pool()
+    create_sandbox()
 
     console.print(
         "\n[bold green]✓ Orbliss initialized successfully[/bold green]"

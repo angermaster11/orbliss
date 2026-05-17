@@ -27,6 +27,9 @@ app = typer.Typer(
 aws_app = typer.Typer(help="AWS commands")
 app.add_typer(aws_app, name="aws")
 
+tools_app = typer.Typer(help="Tool pool commands")
+app.add_typer(tools_app, name="tools")
+
 
 @app.callback()
 def default(ctx: typer.Context):
@@ -107,6 +110,45 @@ def aws_logout():
     """Disconnect AWS."""
     from orbliss.aws import logout_aws
     logout_aws()
+
+
+@tools_app.command("list")
+def tools_list():
+    """List all available tools in the tool pool."""
+    from orbliss.tools import list_tools
+    from rich.table import Table
+    
+    tools = list_tools()
+    if not tools:
+        console.print("[yellow]No tools found in the pool.[/yellow]")
+        return
+        
+    table = Table(title="Orbliss Tool Pool")
+    table.add_column("Name", style="cyan")
+    table.add_column("Description", style="white")
+    table.add_column("Uses", style="green", justify="right")
+    table.add_column("Tags", style="dim")
+    
+    for t in tools:
+        tags = ", ".join(t.get("tags", []))
+        table.add_row(
+            t["name"], 
+            t.get("description", ""), 
+            str(t.get("success_count", 0)),
+            tags
+        )
+        
+    console.print(table)
+
+
+@tools_app.command("delete")
+def tools_delete(name: str):
+    """Delete a tool from the pool."""
+    from orbliss.tools import delete_tool
+    if delete_tool(name):
+        console.print(f"[bold green]✓ Deleted tool:[/bold green] [cyan]{name}[/cyan]")
+    else:
+        console.print(f"[bold red]Tool '{name}' not found.[/bold red]")
 
 
 def main():
